@@ -11,13 +11,16 @@
   <link rel="icon" href="assets/logo.png">
   <link rel="preload" href="assets/barlow.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <script src="events.js" defer></script>
 </head>
 <body id="inicio">
   <header class="wrap">
-    <a class="brand" href="#inicio"><img src="assets/logo.png" width="193" height="200" alt="">Roller Ourense</a>
+    <a class="brand" href="en.html"><img src="assets/logo.png" width="193" height="200" alt="">Roller Ourense</a>
     <nav aria-label="Main">
-      <a href="#escuela">Our school</a>
-      <a href="#clases">Classes</a>
+      <a href="en.html" aria-current="page">Home</a>
+      <a href="school.html">Our school</a>
+      <a href="classes.html">Classes</a>
+      <a href="events.html">Events</a>
       <a href="#contacto">Contact</a>
     </nav>
     <nav class="languages" aria-label="Language">
@@ -31,53 +34,40 @@
       <div>
         <p class="label">Inline skating and skateboarding school</p>
         <h1>Ourense<br>is on<br><em>the move.</em></h1>
-        <a class="button" href="#escuela">Discover our school</a>
+        <a class="button" href="school.html">Discover our school</a>
       </div>
       <img src="assets/patinaje.jpg" width="1536" height="1024" fetchpriority="high" alt="A skater leaning into a turn by the river">
+    </section>
+    <section id="eventos" class="wrap agenda preview" hidden>
+      <div class="agenda-heading">
+        <h2>Upcoming events<em>.</em></h2>
+        <a class="link" href="events.html">View all events</a>
+      </div>
+      <button class="event" type="button" aria-haspopup="dialog" aria-controls="ruta-luces">
+        <time datetime="2027-01-08T21:00:00+01:00"><b>08</b>Jan 2027</time>
+        <span><strong>2nd Ourense Night Lights Skate</strong>21:00 · Letras de Ourense</span>
+        <span class="link">View details</span>
+      </button>
+      <dialog id="ruta-luces" aria-labelledby="ruta-title">
+        <form method="dialog"><button aria-label="Close" autofocus>×</button></form>
+        <div class="event-info">
+          <img src="assets/ruta-luces-2027.png" width="623" height="698" alt="Night skate poster in Spanish" loading="lazy">
+          <div>
+            <h3 id="ruta-title">2nd Ourense Night Lights Skate</h3>
+            <p><time datetime="2027-01-08T21:00:00+01:00">Friday 8 January 2027 · 21:00</time></p>
+            <p>Meet at the large Ourense letters beside the Pabellón de los Remedios sports centre.</p>
+            <a class="button" target="_blank" rel="noopener noreferrer" href="https://docs.google.com/forms/d/e/1FAIpQLSeS6lb9uoNldyjXcKLLQlym7QS94rkf7re6pjahNwj3Ms8Chw/viewform">Sign up here</a>
+          </div>
+        </div>
+      </dialog>
     </section>
     <section id="escuela" class="wrap split">
       <img src="assets/escuela.jpg" width="1536" height="1024" alt="An instructor and a girl high-five during a lesson">
       <div>
         <p class="label">Our school</p>
         <h2>More than<br>skating<em>.</em></h2>
-        <p>We started Roller Ourense in 2015 to share our love of inline skating.</p>
-        <p>Our instructors have backgrounds in education, teaching and social inclusion. We learn together in a non-competitive setting where everyone can progress at their own pace.</p>
-      </div>
-    </section>
-    <section id="clases">
-      <div class="wrap split">
-        <div>
-          <p class="label">Classes</p>
-          <h2>How do you<br>like to skate<em>?</em></h2>
-          <p>Our indoor skate park is one of the largest in Spain, with dedicated ramp areas and open space for free skating.</p>
-          <a class="link" href="#contacto">Ask about groups and class times</a>
-        </div>
-        <div>
-          <details open>
-            <summary>Skateboarding</summary>
-            <p>We now offer skateboarding lessons too. Learn to balance on the board, push off and turn.</p>
-          </details>
-          <details>
-            <summary>Freestyle and artistic skating</summary>
-            <p>We link turns, jumps and slides, practise slalom between cones and put steps together to music.</p>
-          </details>
-          <details>
-            <summary>Speed skating</summary>
-            <p>We work on starts, powerful strides and crossovers to keep up speed through turns.</p>
-          </details>
-          <details>
-            <summary>Street, freeskate and aggressive skating</summary>
-            <p>We learn to skate around town, navigate obstacles and land jumps with control.</p>
-          </details>
-        </div>
-      </div>
-    </section>
-    <section id="salidas" class="wrap split">
-      <img src="assets/salidas.jpg" width="1920" height="1400" loading="lazy" alt="Inline skates on the grass beside the Miño river, with the Roman bridge of Ourense in the background">
-      <div>
-        <p class="label">Group outings</p>
-        <h2>Explore Ourense<br>on skates<em>.</em></h2>
-        <p>We lace up our skates and head out together to explore Ourense. Our group skates are a chance to practise what you’ve learned in class and meet other skaters.</p>
+        <p>We’ve been teaching Ourense to skate since 2015. Learn at your own pace on inline skates or a skateboard. If you’d like to compete, you can join our club.</p>
+        <a class="link" href="classes.html">Explore classes</a>
       </div>
     </section>
   </main>
@@ -102,7 +92,7 @@
         </a>
       </div>
       <div class="bottom">
-        <a href="#inicio">Roller Ourense</a>
+        <a href="en.html">Roller Ourense</a>
         <a href="https://www.instagram.com/rollerourense/" class="social" aria-label="Instagram" title="Instagram">
           <svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <rect x="2" y="2" width="20" height="20" rx="6" fill="none" stroke="currentColor" stroke-width="2"/>

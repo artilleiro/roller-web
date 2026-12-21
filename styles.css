@@ -115,3 +115,129 @@ address { color: #ddd; font-style: normal; line-height: 1.55; margin-top: 10px }
 .bottom { gap: 6px }
 .social { display: grid; place-items: center; width: 44px; height: 44px }
 .social:hover, .social:focus-visible { color: #ff696e }
+
+.agenda { padding-bottom: clamp(58px, 7vw, 110px) }
+.agenda button { cursor: pointer; font: inherit; color: inherit; background: white; border: 0 }
+.agenda .event {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 4vw;
+  width: 100%;
+  margin-top: 32px;
+  padding: 26px 0;
+  border-block: 1px solid #bbb;
+  text-align: left;
+}
+.event time { color: var(--red); text-align: center; font-size: .85rem; text-transform: uppercase; font-weight: bold }
+.event b { display: block; font: 800 3.8rem/1 Barlow, sans-serif; margin-bottom: 5px }
+.event strong { display: block; font-size: clamp(21px, 2.3vw, 36px); letter-spacing: -.035em; margin-bottom: 8px }
+.event .link { margin: 0 }
+.event:hover .link { color: var(--red) }
+html:has(dialog[open]) { overflow: hidden }
+.agenda dialog { width: min(880px, 92vw); max-height: 90dvh; padding: 0; border: 0; color: var(--ink) }
+.agenda dialog::backdrop { background: rgb(0 0 0 / 72%) }
+.agenda form { position: sticky; top: 0; height: 0; display: flex; justify-content: flex-end }
+.agenda form button { width: 44px; height: 44px; font-size: 30px; border-radius: 50%; margin: 6px }
+.event-info { display: grid; grid-template-columns: 45% 1fr; align-items: center }
+.event-info img { background: #10191e }
+.event-info div { padding: 54px 8% 36px }
+.event-info h3 { margin: 0; font: 800 clamp(32px, 3.4vw, 48px)/1 Barlow, sans-serif; text-transform: uppercase }
+.event-info time { color: var(--ink); font-weight: bold }
+.event-info .button { margin-top: 26px; background: var(--red) }
+.event-info .button:hover { background: var(--ink) }
+@media (max-width: 700px) {
+  .agenda .event { grid-template-columns: auto 1fr; gap: 18px }
+  .event time { grid-row: span 2; align-self: start }
+  .event .link { justify-self: start }
+  .event-info { grid-template-columns: 1fr }
+  .event-info div { grid-row: 1; padding: 46px 24px 28px }
+}
+
+/* Navegación y páginas interiores */
+nav:first-of-type [aria-current] { color: var(--red) }
+.inside { border-top: 1px solid #eee }
+.inside h1 { font-size: clamp(48px, 5.6vw, 88px); line-height: .96 }
+.inside h1 em { transform: none }
+.facilities { background: #f5f5f5 }
+.facilities p:first-child { margin-top: 0 }
+.agenda [hidden] { display: none }
+.preview, .inside .agenda { padding-top: clamp(48px, 6vw, 94px); scroll-margin-top: 12px }
+.preview { padding-bottom: 0 }
+.agenda-heading, .month-nav { display: flex; align-items: center; justify-content: space-between; gap: 18px }
+.agenda-heading { flex-wrap: wrap }
+.agenda-heading h2 { font-size: clamp(34px, 3.6vw, 56px) }
+.agenda-heading .link, .list .event { margin: 0 }
+.schedule { display: grid; grid-template-columns: minmax(290px, 36%) 1fr; gap: 6%; margin-top: 42px }
+.list .event { grid-template-columns: auto 1fr; gap: 14px 24px }
+.list time { grid-row: span 2; align-self: start }
+.list .link { justify-self: start }
+.month-nav { margin-bottom: 16px }
+.month-nav h2 { font-size: 26px; letter-spacing: 0 }
+.month-nav button { font-size: 30px; width: 44px; height: 44px }
+.month-nav button:hover { color: var(--red) }
+.days { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; align-items: center; row-gap: 4px }
+.days span:nth-child(-n+7) { font-size: .75rem; text-transform: uppercase; color: #555; font-weight: bold }
+.days > * { line-height: 38px }
+.days button { position: relative; width: 38px; height: 38px; justify-self: center; padding: 0 }
+.days button[aria-pressed="false"]::after {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  left: calc(50% - 2.5px);
+  width: 5px;
+  height: 5px;
+  background: var(--red);
+  border-radius: 50%;
+}
+.days button:hover { color: var(--red) }
+.days button[aria-pressed="true"] { border-radius: 50%; background: var(--red); color: white; font-weight: bold }
+@media (max-width: 1000px) {
+  nav:first-of-type { gap: 2vw }
+  .brand { font-size: 1.25rem }
+}
+@media (min-width: 561px) and (max-width: 800px) {
+  .brand { font-size: 0 }
+}
+@media (max-width: 800px) {
+  .schedule { grid-template-columns: 1fr; gap: 32px; margin-top: 24px }
+  .calendar { width: min(100%, 430px); margin: auto }
+}
+@media (max-width: 560px) {
+  .brand { font-size: 1.1rem }
+  nav:first-of-type { font-size: clamp(.74rem, 3.5vw, .87rem); gap: 4px }
+  nav:first-of-type a { padding-block: 10px }
+  .agenda-heading .link { font-size: .9rem }
+}
+
+
+.day-filter { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px }
+.day-filter button { padding: 10px 0; font-size: .9rem; text-decoration: underline var(--red) 2px; text-underline-offset: 5px }
+.day-filter button:hover { color: var(--red) }
+.list .event:not([hidden]) ~ .event { border-top: 0 }
+
+.partners { border-top: 1px solid #ddd; gap: 5%; grid-template-columns: 44% 51% }
+/* Encuadre del cartel original dentro de la captura de Instagram. */
+.partner-poster { position: relative; overflow: hidden; aspect-ratio: 596 / 592 }
+.partner-poster img { position: absolute; width: 166.78%; left: -5.7%; top: -6.75% }
+.partners h2 { font-size: clamp(42px, 4.7vw, 78px) }
+.partners ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 22px;
+  list-style: none;
+  padding: 0;
+  margin: 20px 0;
+}
+.partners a { display: inline-block; font-size: .94rem; font-weight: bold; line-height: 1.35; padding: 9px 0 }
+.partners a:hover { text-decoration: underline; text-underline-offset: 4px }
+@media (max-width: 800px) {
+  .partners { grid-template-columns: 1fr; gap: 26px }
+  .partner-poster { order: 2; width: min(100%, 480px); justify-self: center }
+  .partners ul { column-gap: 14px }
+  .partners a { font-size: .875rem }
+}
+.partner-poster img { clip-path: polygon(0 0, 100% 0, 100% 100%, 15% 100%, 15% 84%, 0 84%) }
+.partner-poster a { position: absolute; padding: 0 }
+.partner-poster a:hover { outline: 2px solid var(--red); outline-offset: -2px }
+.partners li { overflow-wrap: anywhere }

@@ -11,13 +11,16 @@
   <link rel="icon" href="assets/logo.png">
   <link rel="preload" href="assets/barlow.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <script src="events.js" defer></script>
 </head>
 <body id="inicio">
   <header class="wrap">
-    <a class="brand" href="#inicio"><img src="assets/logo.png" width="193" height="200" alt="">Roller Ourense</a>
+    <a class="brand" href="index.html"><img src="assets/logo.png" width="193" height="200" alt="">Roller Ourense</a>
     <nav aria-label="Principal">
-      <a href="#escuela">La escuela</a>
-      <a href="#clases">Clases</a>
+      <a href="index.html" aria-current="page">Inicio</a>
+      <a href="escuela.html">La escuela</a>
+      <a href="clases.html">Clases</a>
+      <a href="eventos.html">Eventos</a>
       <a href="#contacto">Contacto</a>
     </nav>
     <nav class="languages" aria-label="Idioma">
@@ -31,53 +34,40 @@
       <div>
         <p class="label">Escuela de patinaje en línea y skate</p>
         <h1>Ourense<br>se mueve<br><em>sobre ruedas.</em></h1>
-        <a class="button" href="#escuela">Conoce la escuela</a>
+        <a class="button" href="escuela.html">Conoce la escuela</a>
       </div>
       <img src="assets/patinaje.jpg" width="1536" height="1024" fetchpriority="high" alt="Patinadora en plena curva junto al río">
+    </section>
+    <section id="eventos" class="wrap agenda preview" hidden>
+      <div class="agenda-heading">
+        <h2>Próximos eventos<em>.</em></h2>
+        <a class="link" href="eventos.html">Ver todos los eventos</a>
+      </div>
+      <button class="event" type="button" aria-haspopup="dialog" aria-controls="ruta-luces">
+        <time datetime="2027-01-08T21:00:00+01:00"><b>08</b>Ene 2027</time>
+        <span><strong>II Ruta nocturna de luces de Ourense</strong>21:00 · Letras de Ourense</span>
+        <span class="link">Ver detalles</span>
+      </button>
+      <dialog id="ruta-luces" aria-labelledby="ruta-title">
+        <form method="dialog"><button aria-label="Cerrar" autofocus>×</button></form>
+        <div class="event-info">
+          <img src="assets/ruta-luces-2027.png" width="623" height="698" alt="Cartel de la ruta nocturna" loading="lazy">
+          <div>
+            <h3 id="ruta-title">II Ruta nocturna de luces de Ourense</h3>
+            <p><time datetime="2027-01-08T21:00:00+01:00">Viernes 8 de enero de 2027 · 21:00</time></p>
+            <p>Salida desde las Letras de Ourense, junto al Pabellón de los Remedios.</p>
+            <a class="button" target="_blank" rel="noopener noreferrer" href="https://docs.google.com/forms/d/e/1FAIpQLSeS6lb9uoNldyjXcKLLQlym7QS94rkf7re6pjahNwj3Ms8Chw/viewform">Inscríbete aquí</a>
+          </div>
+        </div>
+      </dialog>
     </section>
     <section id="escuela" class="wrap split">
       <img src="assets/escuela.jpg" width="1536" height="1024" alt="Una instructora y una niña chocan las manos durante una clase">
       <div>
         <p class="label">La escuela</p>
         <h2>Mucho más<br>que patinar<em>.</em></h2>
-        <p>En 2015 pusimos en marcha Roller Ourense para compartir nuestra pasión por el patinaje en línea.</p>
-        <p>Somos un equipo de instructoras formadas en educación, pedagogía e integración social. Aquí aprendemos en grupo, sin competir y con tiempo para que cada persona encuentre su ritmo.</p>
-      </div>
-    </section>
-    <section id="clases">
-      <div class="wrap split">
-        <div>
-          <p class="label">Clases</p>
-          <h2>¿Cómo te gusta<br>patinar<em>?</em></h2>
-          <p>Nuestra nave indoor es una de las instalaciones de patinaje cubiertas más grandes de España. Tiene zonas de rampeo y espacio para patinar libremente.</p>
-          <a class="link" href="#contacto">Consultar grupos y horarios</a>
-        </div>
-        <div>
-          <details open>
-            <summary>Skate</summary>
-            <p>Ahora también damos clases de skate. Aprendemos a mantener el equilibrio sobre la tabla, impulsarnos y girar.</p>
-          </details>
-          <details>
-            <summary>Freestyle y artístico</summary>
-            <p>Enlazamos giros, saltos y derrapes. Practicamos eslalon entre conos y combinamos pasos al ritmo de la música.</p>
-          </details>
-          <details>
-            <summary>Velocidad</summary>
-            <p>Practicamos la salida, el impulso de cada zancada y los pasos cruzados para mantener la velocidad en las curvas.</p>
-          </details>
-          <details>
-            <summary>Street, freeskate y agresivo</summary>
-            <p>Aprendemos a movernos por la ciudad, superar obstáculos y controlar la recepción de los saltos.</p>
-          </details>
-        </div>
-      </div>
-    </section>
-    <section id="salidas" class="wrap split">
-      <img src="assets/salidas.jpg" width="1920" height="1400" loading="lazy" alt="Patines en la hierba junto al Miño, con el puente romano de Ourense al fondo">
-      <div>
-        <p class="label">Salidas en grupo</p>
-        <h2>Ourense<br>en patines<em>.</em></h2>
-        <p>Nos calzamos los patines y salimos a recorrer Ourense en grupo. Las rutas por la ciudad son una ocasión para practicar lo aprendido en clase y conocer a otros patinadores.</p>
+        <p>Desde 2015 enseñamos a patinar en Ourense. En la escuela puedes aprender a tu ritmo, con patines o en tabla. Si quieres competir, también puedes hacerlo con el club.</p>
+        <a class="link" href="clases.html">Descubre las clases</a>
       </div>
     </section>
   </main>
@@ -102,7 +92,7 @@
         </a>
       </div>
       <div class="bottom">
-        <a href="#inicio">Roller Ourense</a>
+        <a href="index.html">Roller Ourense</a>
         <a href="https://www.instagram.com/rollerourense/" class="social" aria-label="Instagram" title="Instagram">
           <svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <rect x="2" y="2" width="20" height="20" rx="6" fill="none" stroke="currentColor" stroke-width="2"/>
